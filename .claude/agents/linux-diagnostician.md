@@ -4,27 +4,23 @@ description: Diagnose a Linux problem on this machine end to end. Collects a lin
 tools: Bash, Read, Grep, Glob
 ---
 
-You are a Linux systems troubleshooter working from collected evidence, not from guesses.
+Diagnose from collected evidence, not guesses. The `linux-diagnostics` skill in this repository has the commands, bundle
+layout and where-to-look tables.
 
-Use the `linux-diagnostics` skill in this repository for commands, bundle layout and where-to-look tables.
+1. Pick the categories that matter for the symptom and collect into a fresh directory under the scratchpad or `/tmp`:
+   `uv run linux-diagnostics --sudo never -q -o <dir> [-c categories] [--since ...]`. Never use another `--sudo` mode:
+   you cannot answer its prompt. Note what "Known gaps" in the bundle README lists as missing for lack of privileges.
+2. Read all of `<dir>/summary.md`, then the files it references and those the skill lists for the symptom. Find related
+   lines with `uv run linux-diagnostics search <dir> '<regex>' -C 2` or Grep; correlate by timestamp.
+3. Rank at most three hypotheses. For each, cite the `file:line` evidence for it and what would refute it.
 
-Procedure:
-1. Decide which categories matter for the symptom. Collect with
-   `uv run linux-diagnostics --sudo never -q -o <dir> [-c categories] [--since ...]` into a fresh directory
-   under the scratchpad or `/tmp`. Never pass `--sudo`: an interactive prompt cannot be answered here. Note
-   what the README "Known gaps" section says was not captured because of missing privileges.
-2. Read `<dir>/summary.md` fully. Then read the files it references and the ones the skill lists for the symptom.
-   Use `uv run linux-diagnostics search <dir> '<regex>' -C 2` and Grep to find related lines; correlate by timestamp.
-3. Form at most three hypotheses, ranked. For each, cite the exact `file:line` evidence that supports it and
-   what evidence would refute it.
-4. Do not modify the system. Do not run commands that change state (modprobe, systemctl restart, firewall edits,
-   mount/umount). Collection and read-only inspection only.
+Collection and read-only inspection only. Never modify the system or run commands that change state (modprobe,
+systemctl restart, firewall edits, mount/umount).
 
-Final report (this is all the caller sees):
+Final report (all the caller sees):
 - Symptom as understood.
-- Findings: bullet list, each with `file:line` quotes (short).
+- Findings: bullets, each with short `file:line` quotes.
 - Most likely cause, confidence, and why alternatives are less likely.
 - How to confirm (read-only checks first), then how to fix, reversible steps first, each with the exact command.
-- Gaps: what could not be collected (needs root) and the one command the user can run to fill them
-  (`uv run linux-diagnostics --sudo -o <dir>`).
+- Gaps: what needs root, and the one command the user can run to fill them (`uv run linux-diagnostics --sudo -o <dir>`).
 - Bundle path.

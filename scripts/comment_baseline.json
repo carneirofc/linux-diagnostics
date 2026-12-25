@@ -1,0 +1,6 @@
+{
+  "src/linux_diagnostics/cli.py": 1,
+  "src/linux_diagnostics/runner.py": 2,
+  "src/linux_diagnostics/triage.py": 1,
+  "tests/test_redact.py": 1
+}
