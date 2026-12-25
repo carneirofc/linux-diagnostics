@@ -75,6 +75,7 @@ uv sync
 uv run pytest
 uv run mypy
 uv run ruff check .
+uv run python scripts/check_comments.py  # fails on new code comments
 uv build        # wheel + sdist in dist/
 ```
 
