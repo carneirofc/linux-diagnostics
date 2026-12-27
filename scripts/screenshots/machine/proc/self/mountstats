@@ -1,0 +1,4 @@
+device nas.example.com:/export/backup mounted on /mnt/nas with fstype nfs4 statvers=1.1
+	opts:	rw,vers=4.2,rsize=1048576,wsize=1048576,hard,proto=tcp,timeo=600,retrans=2,sec=sys
+	age:	8214
+	xprt:	tcp 0 0 3 0 41 214310 212398 18 1883201 0 64 90211 77120

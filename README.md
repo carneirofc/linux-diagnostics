@@ -6,6 +6,8 @@
 
 Collect Linux troubleshooting data into one directory that a human or an LLM can read and query.
 
+![Terminal: the triage summary of a laptop lists a failed backup unit, a process stuck on NFS, a high retransmission rate, a missing firmware file and USB resets, each log hit with its file and line](docs/screenshots/summary.webp)
+
 It gathers kernel messages, driver and firmware errors, Bluetooth state and logs, NFS/CIFS mounts and RPC statistics, network and firewall rules, systemd failures, storage health, graphics/audio/power logs and package history, then writes:
 
 - one text file per source under a category directory (`kernel/dmesg.txt`, `bluetooth/journal-bluetooth-service.txt`, ...), each starting with a header that records the command, exit code and status;
@@ -14,6 +16,16 @@ It gathers kernel messages, driver and firmware errors, Bluetooth state and logs
 - `manifest.json`, the same index as JSON.
 
 No runtime dependencies: standard library only, Python 3.10+.
+
+## Screenshots
+
+| Collect | Search with context |
+|---|---|
+| ![Terminal: collecting the NFS category, one line per source with its status and size, then the totals and the archive name](docs/screenshots/collect.webp) | ![Terminal: searching the kernel files for a blocked task, each hit shown as file:line with the lines around it](docs/screenshots/search.webp) |
+
+![Terminal: the files of a bundle, and the header of one of them with the command, status, exit code and collection time](docs/screenshots/bundle.webp)
+
+This is real output of the tool; the machine and its data are invented. `python3 scripts/screenshots/capture.py` takes the pictures again: it runs the tool in a sandbox with fake system commands and needs bubblewrap, chromium and ImageMagick.
 
 ## Install / run
 
