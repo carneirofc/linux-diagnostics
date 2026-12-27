@@ -1,0 +1,3 @@
+            CPU0       CPU1       CPU2       CPU3
+  1:       9120          0          0          0  IR-IO-APIC    1-edge      i8042
+126:     184220      91822     120331      88121  IR-PCI-MSI  327680-edge      xhci_hcd

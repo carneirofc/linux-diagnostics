@@ -1,0 +1,21 @@
+2026-12-27T08:00:01+0000 6 kernel - Linux version 6.12.9-demo (build@example.com) (gcc 14.2.0) #1 SMP PREEMPT_DYNAMIC
+2026-12-27T08:00:03+0000 6 kernel - usb 3-2: new high-speed USB device number 5 using xhci_hcd
+2026-12-27T08:00:03+0000 4 kernel - vboxdrv: loading out-of-tree module taints kernel.
+2026-12-27T08:00:04+0000 4 kernel - bluetooth hci0: Direct firmware load for rtl_bt/rtl8761bu_fw.bin failed with error -2
+2026-12-27T08:00:09+0000 6 kernel - NFS: Registering the id_resolver key type
+2026-12-27T08:00:10+0000 6 systemd[1] mnt-nas.mount Mounting /mnt/nas...
+2026-12-27T08:00:11+0000 6 systemd[1] mnt-nas.mount Mounted /mnt/nas.
+2026-12-27T09:00:00+0000 6 systemd[1] nightly-backup.service Starting nightly-backup.service - Back up home to the NAS...
+2026-12-27T09:12:40+0000 4 kernel - usb 3-2: reset high-speed USB device number 5 using xhci_hcd
+2026-12-27T09:12:41+0000 3 kernel - usb 3-2: device descriptor read/64, error -71
+2026-12-27T09:12:44+0000 4 kernel - usb 3-2: reset high-speed USB device number 5 using xhci_hcd
+2026-12-27T09:12:49+0000 4 kernel - usb 3-2: reset high-speed USB device number 5 using xhci_hcd
+2026-12-27T09:14:05+0000 5 kernel - nfs: server nas.example.com not responding, still trying
+2026-12-27T09:15:07+0000 5 kernel - nfs: server nas.example.com not responding, still trying
+2026-12-27T09:16:08+0000 3 kernel - INFO: task rsync:4182 blocked for more than 122 seconds.
+2026-12-27T09:16:09+0000 5 kernel - nfs: server nas.example.com not responding, still trying
+2026-12-27T09:18:31+0000 5 kernel - nfs: server nas.example.com OK
+2026-12-27T09:21:12+0000 5 kernel - nfs: server nas.example.com not responding, still trying
+2026-12-27T09:30:00+0000 4 systemd[1] nightly-backup.service nightly-backup.service: start operation timed out. Terminating.
+2026-12-27T09:30:00+0000 4 systemd[1] nightly-backup.service nightly-backup.service: Failed with result 'timeout'.
+2026-12-27T09:30:00+0000 3 systemd[1] nightly-backup.service Failed to start nightly-backup.service - Back up home to the NAS.

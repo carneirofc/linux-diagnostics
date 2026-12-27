@@ -1,0 +1,117 @@
+$ uname -a
+Linux demo-laptop 6.12.9-demo #1 SMP PREEMPT_DYNAMIC x86_64 GNU/Linux
+$ uptime
+ 09:42:10 up  1:42,  1 user,  load average: 2.14, 1.98, 1.71
+$ lscpu
+Architecture:             x86_64
+CPU(s):                   4
+Model name:               Demo CPU 4-Core
+$ free -h
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       6.5Gi       3.0Gi       310Mi       6.0Gi       9.0Gi
+Swap:          4.0Gi          0B       4.0Gi
+$ swapon --show
+NAME      TYPE SIZE USED PRIO
+/dev/sda2 partition 4G 0B -2
+$ df -hT -x tmpfs -x devtmpfs
+Filesystem                     Type  Size  Used Avail Use% Mounted on
+/dev/sda1                      ext4  234G   91G  131G  42% /
+nas.example.com:/export/backup nfs4  3.6T  2.1T  1.5T  59% /mnt/nas
+$ df -ihT -x tmpfs -x devtmpfs
+Filesystem                     Type Inodes IUsed IFree IUse% Mounted on
+/dev/sda1                      ext4    15M  801K   15M    6% /
+$ ps axo pid,ppid,user,stat,%cpu,%mem,rss,etime,wchan:20,comm,args --sort=-%cpu
+    PID    PPID USER     STAT %CPU %MEM   RSS     ELAPSED WCHAN                COMMAND         COMMAND
+   2210    2101 demo     Sl    3.1  4.2 682640    01:38:12 poll_schedule_timeou firefox         firefox
+   4182    4180 demo     D     0.2  0.1  18320       42:10 rpc_wait_bit_killabl rsync           rsync -a . /mnt/nas
+$ ps axo pid,ppid,user,stat,%cpu,%mem,rss,etime,comm,args --sort=-rss
+    PID    PPID USER     STAT %CPU %MEM   RSS     ELAPSED COMMAND         COMMAND
+   2210    2101 demo     Sl    3.1  4.2 682640    01:38:12 firefox         firefox
+   4182    4180 demo     D     0.2  0.1  18320       42:10 rsync           rsync -a . /mnt/nas
+$ ps axo pid,ppid,user,stat,wchan:32,etime,comm,args
+    PID    PPID USER     STAT WCHAN                                ELAPSED COMMAND         COMMAND
+   2210    2101 demo     Sl   poll_schedule_timeout.constprop.0   01:38:12 firefox         firefox
+   4182    4180 demo     D    rpc_wait_bit_killable                  42:10 rsync           rsync -a . /mnt/nas
+$ ps axo pid,stat,wchan:40,etime,comm
+    PID STAT WCHAN                                        ELAPSED COMMAND
+   4182 D    rpc_wait_bit_killable                          42:10 rsync
+$ top -b -n 1 -w 300
+top - 09:42:10 up  1:42,  1 user,  load average: 2.14, 1.98, 1.71
+$ vmstat 1 3
+procs -----------memory---------- ---swap-- -----io---- -system-- ------cpu-----
+ r  b   swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st
+ 0  1      0 3145728 210332 6081224    0    0    12    40  820 1510  3  1 71 25  0
+$ lsmod
+Module                  Size  Used by
+nfsv4                1187840  2
+nfs                   602112  2 nfsv4
+sunrpc                884736  12 nfsv4,nfs
+btusb                  86016  0
+vboxdrv               704512  0
+$ sysctl -a
+kernel.tainted = 4096
+vm.swappiness = 60
+$ lspci -nnk
+00:14.0 USB controller [0c03]: Demo xHCI Host Controller [1234:0001]
+	Kernel driver in use: xhci_hcd
+$ lspci -vvnn
+00:14.0 USB controller [0c03]: Demo xHCI Host Controller [1234:0001]
+	Kernel driver in use: xhci_hcd
+$ lsusb
+Bus 003 Device 005: ID 1234:0010 Demo USB Dock
+$ lsusb -t -v
+/:  Bus 003.Port 001: Dev 001, Class=root_hub, Driver=xhci_hcd/12p, 480M
+    |__ Port 002: Dev 005, If 0, Class=Hub, Driver=hub/4p, 480M
+$ lsusb -v
+Bus 003 Device 005: ID 1234:0010 Demo USB Dock
+$ udevadm info --export-db
+P: /devices/pci0000:00/0000:00:14.0/usb3/3-2
+E: DRIVER=usb
+$ systemctl --no-pager --failed --all
+  UNIT                   LOAD   ACTIVE SUB    DESCRIPTION
+● nightly-backup.service loaded failed failed Back up home to the NAS
+
+1 loaded units listed.
+$ systemctl --no-pager list-units --all
+  UNIT                   LOAD   ACTIVE SUB     DESCRIPTION
+  mnt-nas.mount       loaded active mounted /mnt/nas
+● nightly-backup.service loaded failed failed  Back up home to the NAS
+$ systemctl --no-pager list-units --all --type=mount,automount
+  UNIT          LOAD   ACTIVE SUB     DESCRIPTION
+  mnt-nas.mount loaded active mounted /mnt/nas
+$ systemctl --no-pager list-unit-files
+UNIT FILE              STATE   PRESET
+nightly-backup.service static  -
+nightly-backup.timer   enabled disabled
+$ systemctl --no-pager list-timers --all
+NEXT                        LEFT LAST                        PASSED    UNIT                 ACTIVATES
+Mon 2026-12-28 09:00:00 UTC  23h Sun 2026-12-27 09:00:00 UTC 42min ago nightly-backup.timer nightly-backup.service
+$ systemctl --no-pager status
+● demo-laptop
+    State: degraded
+   Failed: 1 units
+$ systemctl --no-pager -l status nfs-client.target rpcbind.service rpcbind.socket nfs-server.service nfs-idmapd.service rpc-statd.service rpc-gssd.service nfs-utils.service autofs.service
+● nfs-client.target - NFS client services
+     Loaded: loaded (/usr/lib/systemd/system/nfs-client.target; enabled)
+     Active: active since Sun 2026-12-27 08:00:09 UTC; 1h 42min ago
+$ journalctl --no-pager --list-boots
+IDX BOOT ID                          FIRST ENTRY                 LAST ENTRY
+  0 00000000000040008000000000000001 Sun 2026-12-27 08:00:01 UTC Sun 2026-12-27 09:42:10 UTC
+$ journalctl --disk-usage
+Archived and active journals take up 48M in the file system.
+$ journalctl --verify
+PASS: /var/log/journal/demo/system.journal
+$ findmnt -t nfs,nfs4,cifs,smb3,fuse.sshfs,9p -o TARGET,SOURCE,FSTYPE,OPTIONS
+TARGET      SOURCE                         FSTYPE OPTIONS
+/mnt/nas nas.example.com:/export/backup nfs4   rw,vers=4.2,hard,proto=tcp,timeo=600,retrans=2,addr=192.0.2.20
+$ mount
+nas.example.com:/export/backup on /mnt/nas type nfs4 (rw,vers=4.2,hard,proto=tcp,timeo=600,retrans=2,addr=192.0.2.20)
+$ nfsstat -m
+/mnt/nas from nas.example.com:/export/backup
+ Flags:	rw,vers=4.2,rsize=1048576,wsize=1048576,hard,proto=tcp,timeo=600,retrans=2,sec=sys,addr=192.0.2.20
+$ nfsstat -c
+Client rpc stats:
+calls      retrans    authrefrsh
+214310     1894       214322
+$ ss -tunap
+tcp ESTAB 0 0 192.0.2.41:801 192.0.2.20:2049
