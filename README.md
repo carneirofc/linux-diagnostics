@@ -1,5 +1,9 @@
 # linux-diagnostics
 
+![python: 3.10+](https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white)
+![dependencies: none](https://img.shields.io/badge/dependencies-none-brightgreen)
+![Linux](https://img.shields.io/badge/Linux-FCC624?logo=linux&logoColor=white)
+
 Collect Linux troubleshooting data into one directory that a human or an LLM can read and query.
 
 It gathers kernel messages, driver and firmware errors, Bluetooth state and logs, NFS/CIFS mounts and RPC statistics, network and firewall rules, systemd failures, storage health, graphics/audio/power logs and package history, then writes:
